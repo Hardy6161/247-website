@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bestätigung – Weihnachts-Guide | 24/7 Challenge</title>
+<meta name="theme-color" content="#0a1128">
+<link rel="icon" href="../Medien/bild-03.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c8ad17eb-347a-41c8-a5f1-457bd65786ba"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="24/7 Challenge – zur Startseite"><img src="../Medien/bild-03.png" alt="" width="40" height="40"><span>24/7 Challenge</span></a>
+  </div>
+</header>
+
+<main class="center-page">
+  <div class="wrap">
+    <!-- Erfolg (Standard) -->
+    <div class="panel" id="ok">
+      <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1>Bestätigt! <span class="accent">Guide ist unterwegs.</span></h1>
+      <p>Wir haben dir den <strong>24/7 Weihnachts-Guide</strong> als PDF per E-Mail geschickt. Er sollte in wenigen Minuten bei dir sein.</p>
+      <p>Nichts da? Schau bitte im Spam-Ordner nach (bei Gmail auch im Tab „Werbung“).</p>
+      <div class="actions">
+        <a class="btn" href="../#pakete" data-umami-event="guide-danke-pakete">Pakete ansehen</a>
+        <a class="btn ghost" href="https://www.instagram.com/247challenge.de" target="_blank" rel="noopener" data-umami-event="guide-danke-instagram">Auf Instagram folgen</a>
+      </div>
+    </div>
+
+    <!-- Fehler -->
+    <div class="panel" id="bad" hidden>
+      <div class="tick bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+      <h1 id="bad-title">Das hat leider nicht geklappt</h1>
+      <p id="bad-text"></p>
+      <div class="actions">
+        <a class="btn" href="./">Guide erneut anfordern</a>
+        <a class="btn ghost" href="mailto:info@24-7challenge.de">Wir helfen dir: info@24-7challenge.de</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 24/7 Challenge</span>
+    <nav aria-label="Rechtliches">
+      <a href="../rechtliches/impressum.html">Impressum</a>
+      <a href="../rechtliches/datenschutz.html">Datenschutz</a>
+      <a href="../rechtliches/agb.html">AGB</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var status = new URLSearchParams(location.search).get('status');
+  function track(name, data) { try { if (window.umami && window.umami.track) window.umami.track(name, data); } catch (e) {} }
+  if (status === 'ungueltig' || status === 'fehler') {
+    document.getElementById('ok').hidden = true;
+    document.getElementById('bad').hidden = false;
+    document.getElementById('bad-text').textContent = status === 'ungueltig'
+      ? 'Dieser Bestätigungslink ist ungültig oder unvollständig. Bitte fordere den Guide noch einmal an.'
+      : 'Beim Versand des Guides ist ein Fehler passiert. Wir wurden informiert und schicken ihn dir so schnell wie möglich – oder fordere ihn einfach noch einmal an.';
+    track('guide-bestaetigung-fehler', { grund: status });
+  } else {
+    // Umami lädt mit "defer": kurz warten, bis window.umami da ist
+    var tries = 0, t = setInterval(function () {
+      if (window.umami || ++tries > 30) { clearInterval(t); track('guide-bestaetigt', { quelle: 'mail-link' }); }
+    }, 100);
+  }
+})();
+</script>
+</body>
+</html>
