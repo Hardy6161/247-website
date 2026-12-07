@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertrag widerrufen | 24/7 Challenge</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<meta name="theme-color" content="#0a1128">
+<link rel="icon" href="../Medien/bild-03.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z"/></symbol>
+  <symbol id="instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html#top" aria-label="24/7 Challenge – Startseite">
+      <img src="../Medien/bild-03.png" alt="24/7 Challenge" width="52" height="52">
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="../index.html#programm">Programm</a></li>
+        <li><a href="../index.html#pakete">Pakete</a></li>
+        <li><a href="../index.html#ergebnisse">Ergebnisse</a></li>
+        <li><a href="../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="../index.html#pakete">Paket wählen</a>
+  </div>
+</header>
+<main><div class="wrap narrow">
+<h1>Vertrag <em>widerrufen</em></h1>
+<p class="stand">Hier kannst du deinen Vertrag mit der 24/7 Challenge online widerrufen. Du musst keinen Grund angeben. Einzelheiten stehen in der <a href="widerruf.html">Widerrufsbelehrung</a>.</p>
+
+<form id="wf" class="wf box" novalidate>
+  <label for="wf-name">Dein Name *</label>
+  <input id="wf-name" name="name" required maxlength="100" autocomplete="name">
+  <label for="wf-email">E-Mail-Adresse deiner Bestellung *</label>
+  <input id="wf-email" name="email" type="email" required maxlength="200" autocomplete="email">
+  <label for="wf-paket">Welches Paket? *</label>
+  <select id="wf-paket" name="paket" required>
+    <option value="">Bitte wählen …</option>
+    <option value="basis">Basis</option>
+    <option value="power">Power</option>
+    <option value="elite">Elite</option>
+    <option value="unbekannt">Weiß ich nicht</option>
+  </select>
+  <label for="wf-datum">Bestellt am (optional)</label>
+  <input id="wf-datum" name="bestelldatum" maxlength="40" placeholder="z. B. 03.12.2026">
+  <label for="wf-hinweis">Weitere Angaben (optional)</label>
+  <textarea id="wf-hinweis" name="hinweis" maxlength="600" rows="4" placeholder="z. B. nur ein Teil des Vertrags"></textarea>
+  <input class="wf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="submit" class="btn btn-primary">Widerruf bestätigen</button>
+  <p id="wf-msg" role="alert"></p>
+</form>
+
+<div id="wf-ok" class="box" hidden role="status">
+  <p><strong>Dein Widerruf ist bei uns eingegangen.</strong></p>
+  <p id="wf-ok-text"></p>
+</div>
+
+<p>Du kannst auch formlos per E-Mail an <a href="mailto:info@24-7challenge.de">info@24-7challenge.de</a> oder per Post widerrufen. Die Angaben aus diesem Formular verwenden wir nur zur Bearbeitung deines Widerrufs, siehe <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+</div></main>
+<script>
+(function () {
+  var form = document.getElementById('wf'), msg = document.getElementById('wf-msg'), btn = form.querySelector('button');
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    msg.textContent = '';
+    if (!form.checkValidity()) { msg.textContent = 'Bitte fülle Name, E-Mail-Adresse und Paket aus.'; form.reportValidity(); return; }
+    var data = Object.fromEntries(new FormData(form));
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    // Der Server schläft im Gratis-Tarif manchmal – deshalb großzügiges Zeitlimit
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 70000);
+    var fallback = 'Das hat nicht geklappt. Bitte sende deinen Widerruf per E-Mail an info@24-7challenge.de.';
+    try {
+      var res = await fetch('https://two47-backend.onrender.com/api/widerruf', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal, body: JSON.stringify(data)
+      });
+      var out = await res.json().catch(function () { return {}; });
+      if (!res.ok || !out.ok) { msg.textContent = out.error || fallback; return; }
+      document.getElementById('wf-ok-text').textContent = 'Eingang: ' + (out.receivedAt || '') + '. ' +
+        (out.confirmationSent === false
+          ? 'Die Bestätigungs-E-Mail konnte nicht sofort versendet werden, wir senden sie dir nach.'
+          : 'Eine Eingangsbestätigung ist per E-Mail an ' + data.email + ' unterwegs.');
+      form.hidden = true; document.getElementById('wf-ok').hidden = false;
+    } catch (e) {
+      msg.textContent = fallback;
+    } finally {
+      clearTimeout(timer); btn.disabled = false; btn.textContent = 'Widerruf bestätigen';
+    }
+  });
+})();
+</script>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="foot-logo" href="../index.html#top" aria-label="24/7 Challenge – nach oben"><img src="../Medien/bild-03.png" alt="" width="64" height="64"><span>24/7 Challenge</span></a>
+        <p>Ernährungspläne, Kraftpläne und persönliche Betreuung für 90 Tage. Dein Weg zum Wunschgewicht, ganz ohne Hungern.</p>
+      </div>
+      <nav aria-label="Schnellzugriff">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html#programm">Programm</a></li>
+          <li><a href="../index.html#pakete">Pakete</a></li>
+          <li><a href="../index.html#ergebnisse">Ergebnisse</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Rechtliches">
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a class="widerruf-link" href="widerrufen.html">Vertrag widerrufen</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="agb.html">AGB</a></li>
+          <li><a href="widerruf.html">Widerrufsbelehrung</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="rahmenbedingungen.html">Rahmenbedingungen</a></li>
+          <li><a href="bilderrechte.html">Bildrechte</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Folge uns</h4>
+        <div class="socials">
+          <a class="social" href="https://www.instagram.com/24_7challenge.official/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="#instagram"/></svg></a>
+          <a class="social" href="https://www.facebook.com/247Challenge" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#facebook"/></svg></a>
+          <a class="social" href="https://wa.me/4915208117810?text=Hallo%2C%20ich%20habe%20eine%20Frage%20zur%2024%2F7%20Challenge." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="#wa"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-bottom">©2026 24/7 Challenge. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

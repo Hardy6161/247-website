@@ -82,3 +82,12 @@ footer a.social svg{width:22px;height:22px}
 @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:480px){.foot-grid{grid-template-columns:1fr}}
 @media print{body{background:#fff;color:#000}p,li,h2,h3{color:#000}.box,table{border-color:#999;background:#fff}.nav,footer{display:none}}
+
+/* Widerrufsfunktion */
+footer a.widerruf-link{border:1px solid var(--accent-2);border-radius:999px;padding:0 16px;margin-bottom:6px;color:var(--text);font-weight:600}
+.wf{display:grid;gap:6px}
+.wf label{font-weight:600;margin-top:10px}
+.wf input,.wf select,.wf textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.wf button{margin-top:18px;justify-self:start}
+.wf .wf-hp{position:absolute;left:-9999px;width:1px;height:1px}
+.wf[hidden]{display:none}
