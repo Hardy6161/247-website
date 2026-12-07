@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>24/7 Challenge – Ernährungsplan & Coaching</title>
-<meta name="description" content="Ernährungspläne, Kraftpläne und persönliche Betreuung für 90 Tage. Abnehmen ohne Hungern – wähle dein Paket der 24/7 Challenge.">
+<meta name="description" content="Ernährungsplan und Kraftplan für dein 90-Tage-Programm, im Elite-Paket mit 2 Monaten persönlicher Betreuung. Abnehmen ohne Hungern – wähle dein Paket der 24/7 Challenge.">
 <meta name="theme-color" content="#0a1128">
 <link rel="icon" href="Medien/bild-03.png">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -16,7 +16,7 @@
   --font-head:'Barlow Condensed','Arial Narrow',sans-serif; --font-body:'Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -46,6 +46,15 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .btn:active{transform:scale(.98)}
 .btn-block{width:100%}
 
+/* Laufbanner Weihnachts-Guide (40px hoch, in .hero-stage mitgerechnet) */
+.promo{display:flex;height:40px;overflow:hidden;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:600;white-space:nowrap}
+.promo-track{display:flex;flex:none;animation:promo 30s linear infinite}
+.promo-track span{display:flex;align-items:center;height:40px;padding:0 28px}
+.promo-track b{margin-left:6px;text-decoration:underline;text-underline-offset:3px}
+.promo:hover .promo-track,.promo:focus-visible .promo-track{animation-play-state:paused}
+@keyframes promo{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.promo{justify-content:center}.promo-track{animation:none}.promo-track span~span{display:none}.promo-track span{padding:0 12px;font-size:.8rem}}
+
 /* Nav */
 .nav{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
@@ -74,7 +83,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 
 /* Hero – Scroll-Video */
 .hero-scroll{position:relative;height:320vh;padding:0}
-.hero-stage{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:520px;overflow:hidden;background:#000;display:flex;flex-direction:column;justify-content:space-between}
+.hero-stage{position:sticky;top:108px;height:calc(100vh - 108px);height:calc(100svh - 108px);min-height:520px;overflow:hidden;background:#000;display:flex;flex-direction:column;justify-content:space-between}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.1) 30%,rgba(11,11,12,.35) 55%,rgba(11,11,12,.9) 100%)}
 .hero-top,.hero-bottom{position:relative;z-index:1}
@@ -337,6 +346,7 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
 </svg>
 
 <header class="nav">
+  <a class="promo" href="weihnachts-guide/" data-umami-event="guide-banner-klick"><span class="promo-track"><span>🎄 Kostenloser Weihnachts-Guide: Genießen ohne Reue. <b>Jetzt gratis sichern</b></span><span aria-hidden="true">🎄 Kostenloser Weihnachts-Guide: Genießen ohne Reue. <b>Jetzt gratis sichern</b></span><span aria-hidden="true">🎄 Kostenloser Weihnachts-Guide: Genießen ohne Reue. <b>Jetzt gratis sichern</b></span><span aria-hidden="true">🎄 Kostenloser Weihnachts-Guide: Genießen ohne Reue. <b>Jetzt gratis sichern</b></span><span aria-hidden="true">🎄 Kostenloser Weihnachts-Guide: Genießen ohne Reue. <b>Jetzt gratis sichern</b></span><span aria-hidden="true">🎄 Kostenloser Weihnachts-Guide: Genießen ohne Reue. <b>Jetzt gratis sichern</b></span><span aria-hidden="true">🎄 Kostenloser Weihnachts-Guide: Genießen ohne Reue. <b>Jetzt gratis sichern</b></span><span aria-hidden="true">🎄 Kostenloser Weihnachts-Guide: Genießen ohne Reue. <b>Jetzt gratis sichern</b></span></span></a>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="24/7 Challenge – Startseite">
       <img src="Medien/bild-03.png" alt="24/7 Challenge" width="52" height="52">
@@ -365,7 +375,7 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="float-card fc-support reveal in" aria-label="24/7 Support">
-      <div class="fc-row"><span class="fc-ico"><svg class="i" aria-hidden="true"><use href="#chat"/></svg></span><span><b>24/7 Support</b><br><span>Immer erreichbar</span></span></div>
+      <div class="fc-row"><span class="fc-ico"><svg class="i" aria-hidden="true"><use href="#chat"/></svg></span><span><b>24/7 Support</b><br><span>Im Elite-Paket</span></span></div>
     </div>
 
     <div class="hero-top wrap">
@@ -376,7 +386,7 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
     <div class="hero-bottom wrap">
       <div class="hero-copy">
         <h1>Dein Wunschgewicht.<span class="accent">Ohne Hungern.</span></h1>
-        <p class="lead">Ernährungsplan, Kraftplan und 5 Tricks, angepasst an deinen Alltag. Dazu Betreuung per WhatsApp, wenn du sie brauchst.</p>
+        <p class="lead">Ernährungsplan, Kraftplan und 5 Tricks, angepasst an deinen Alltag. Im Elite-Paket mit persönlicher Betreuung per WhatsApp.</p>
       </div>
       <aside class="hero-card" aria-label="Paket wählen">
         <a class="hc-btn" href="#pakete">
@@ -395,8 +405,8 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
   <div class="wrap">
     <div class="stat reveal"><b>90</b><span>Tage Programm</span></div>
     <div class="stat reveal"><b>3×30</b><span>Minuten Training pro Woche</span></div>
-    <div class="stat reveal"><b>24/7</b><span>WhatsApp-Support</span></div>
-    <div class="stat reveal"><b>Individuell</b><span>individualisierte Ernährungspläne</span></div>
+    <div class="stat reveal"><b>24/7</b><span>WhatsApp-Support im Elite-Paket</span></div>
+    <div class="stat reveal"><b>Persönlich</b><span>Ernährungsplan nach deinen Angaben</span></div>
   </div>
 </section>
 
@@ -405,7 +415,7 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
   <div class="wrap">
     <figure>
       <div class="stars" aria-label="5 von 5 Sternen"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></div>
-      <blockquote><p>„Ich habe viele Diäten ausprobiert und bin gescheitert. Mit der 24/7 Challenge sind fast 15 kg weggeschmolzen.“</p></blockquote>
+      <blockquote><p>„Ich habe viele Diäten ausprobiert und bin gescheitert. […] Und siehe da, fast 15 kg sind seitdem weggeschmolzen.“</p></blockquote>
       <cite><b>Fabian</b> · Kunde der 24/7 Challenge</cite>
     </figure>
   </div>
@@ -429,7 +439,7 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
       <article class="card reveal">
         <div class="ico"><svg class="i" aria-hidden="true"><use href="#bolt"/></svg></div>
         <h3>Die 5 Tricks</h3>
-        <p>Fünf einfache Gewohnheiten, die deinem Körper laut unserer Erfahrung rund 40 % mehr Antrieb geben. Du fühlst dich Tag für Tag dünner und fitter.</p>
+        <p>Fünf einfache Gewohnheiten, die dir im Alltag mehr Antrieb geben. So wirst du Schritt für Schritt fitter.</p>
         <span class="tag">Ab Power</span>
       </article>
       <article class="card reveal">
@@ -441,7 +451,7 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
       <article class="card reveal">
         <div class="ico"><svg class="i" aria-hidden="true"><use href="#chat"/></svg></div>
         <h3>24/7 Betreuung</h3>
-        <p>2 Monate an deiner Seite. Bei Fragen schreibst du jederzeit auf WhatsApp und bekommst schnell Antwort. So machst du keine Fehler mehr und gibst nicht auf.</p>
+        <p>2 Monate an deiner Seite. Bei Fragen schreibst du jederzeit auf WhatsApp und bekommst meist innerhalb einer Stunde, spätestens nach 24 Stunden Antwort. So vermeidest du Fehler und bleibst dran.</p>
         <span class="tag">Im Paket „Elite“</span>
       </article>
     </div>
@@ -468,7 +478,8 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
         <p class="price-next">ab 01.01.2027: 50 €</p>
         <hr>
         <ul>
-          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Individueller Ernährungsplan</li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Persönlicher 7-Tage-Ernährungsplan als PDF</li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Frühstück, Abendessen und Snack</li>
           <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Ohne Hungern, ohne teure Produkte</li>
           <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Familientauglich mit 1–2 Anpassungen</li>
         </ul>
@@ -507,17 +518,18 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
         <hr>
         <ul>
           <li class="inherit"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Alles aus Basis &amp; Power</li>
-          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Alle Ernährungspläne</li>
-          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Alle Kraftpläne</li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Kraftpläne für Zuhause und Studio</li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Kennenlerngespräch (ca. 30 Minuten)</li>
           <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>24/7 Betreuung per WhatsApp</li>
-          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Persönliche Kontrolle, damit du Fehler vermeidest</li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Feedback zu deinen Rückmeldungen, damit du Fehler vermeidest</li>
         </ul>
         <a class="btn btn-ghost btn-block" data-plan="elite" data-plan-name="Elite (150 €/Monat)" data-umami-event="paket-klick" data-umami-event-paket="elite" href="#">Elite wählen</a>
         <p class="note">2 Monate Laufzeit (2 × 150 €), endet automatisch</p>
       </article>
     </div>
 
-    <p class="note reveal" style="text-align:center;margin-top:16px">Alle Preise sind Endpreise gemäß § 19 UStG (Kleinunternehmerregelung), es wird keine Umsatzsteuer ausgewiesen.</p>
+    <p class="note reveal" style="text-align:center;margin-top:16px">Dein Ernährungsplan wird nach deinen Angaben mit Hilfe künstlicher Intelligenz (KI) erstellt.</p>
+    <p class="note reveal" style="text-align:center;margin-top:6px">Alle Preise sind Endpreise gemäß § 19 UStG (Kleinunternehmerregelung), es wird keine Umsatzsteuer ausgewiesen.</p>
 
     <p class="secure reveal"><span class="sec-pay"><svg class="i" aria-hidden="true"><use href="#lock"/></svg>Sichere, verschlüsselte Zahlung.</span><span>Unsicher, welches Paket passt? <a class="accent" href="mailto:info@24-7challenge.de" data-contact data-subject="Welches Paket passt zu mir?">Schreib uns kurz.</a></span></p>
   </div>
@@ -532,14 +544,14 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
       <p class="lead">Kundenergebnisse aus Deutschland und der Schweiz. Tippe auf ein Bild zum Vergrößern.</p>
     </div>
     <div class="gallery" id="gallery">
-      <button class="shot reveal" data-full="Medien/bild-01.png" aria-label="Ergebnis vergrößern: 17 kg abgenommen"><img loading="lazy" src="Medien/bild-01.png" width="1080" height="1080" alt="Vorher-Nachher: 17 kg abgenommen"></button>
-      <button class="shot reveal" data-full="Medien/bild-04.png" aria-label="Ergebnis vergrößern: 18 kg abgenommen"><img loading="lazy" src="Medien/bild-04.png" width="1080" height="1080" alt="Vorher-Nachher: 18 kg abgenommen"></button>
-      <button class="shot reveal" data-full="Medien/bild-05.png" aria-label="Ergebnis vergrößern: 16 kg abgenommen"><img loading="lazy" src="Medien/bild-05.png" width="1080" height="1080" alt="Vorher-Nachher: 16 kg abgenommen"></button>
-      <button class="shot reveal" data-full="Medien/bild-07.png" aria-label="Ergebnis vergrößern: 15 kg abgenommen"><img loading="lazy" src="Medien/bild-07.png" width="1080" height="1080" alt="Vorher-Nachher: 15 kg abgenommen"></button>
-      <button class="shot reveal" data-full="Medien/bild-08.png" aria-label="Ergebnis vergrößern: 10 kg abgenommen"><img loading="lazy" src="Medien/bild-08.png" width="1080" height="1080" alt="Vorher-Nachher: 10 kg abgenommen"></button>
-      <button class="shot reveal" data-full="Medien/bild-09.png" aria-label="Ergebnis vergrößern: 15 kg abgenommen"><img loading="lazy" src="Medien/bild-09.png" width="1080" height="1080" alt="Vorher-Nachher: 15 kg abgenommen"></button>
-      <button class="shot reveal" data-full="Medien/bild-10.png" aria-label="Ergebnis vergrößern: 17 kg abgenommen"><img loading="lazy" src="Medien/bild-10.png" width="1080" height="1080" alt="Vorher-Nachher: 17 kg abgenommen"></button>
-      <button class="shot reveal" data-full="Medien/bild-06.png" aria-label="Ergebnis vergrößern: 20 kg abgenommen"><img loading="lazy" src="Medien/bild-06.png" width="1080" height="1080" alt="Vorher-Nachher: 20 kg abgenommen"></button>
+      <button class="shot reveal" data-full="Medien/bild-01.webp" aria-label="Ergebnis vergrößern: 17 kg abgenommen"><img loading="lazy" src="Medien/bild-01.webp" width="1080" height="1080" alt="Vorher-Nachher: 17 kg abgenommen"></button>
+      <button class="shot reveal" data-full="Medien/bild-04.webp" aria-label="Ergebnis vergrößern: 18 kg abgenommen"><img loading="lazy" src="Medien/bild-04.webp" width="1080" height="1080" alt="Vorher-Nachher: 18 kg abgenommen"></button>
+      <button class="shot reveal" data-full="Medien/bild-05.webp" aria-label="Ergebnis vergrößern: 16 kg abgenommen"><img loading="lazy" src="Medien/bild-05.webp" width="1080" height="1080" alt="Vorher-Nachher: 16 kg abgenommen"></button>
+      <button class="shot reveal" data-full="Medien/bild-07.webp" aria-label="Ergebnis vergrößern: 15 kg abgenommen"><img loading="lazy" src="Medien/bild-07.webp" width="1080" height="1080" alt="Vorher-Nachher: 15 kg abgenommen"></button>
+      <button class="shot reveal" data-full="Medien/bild-08.webp" aria-label="Ergebnis vergrößern: 10 kg abgenommen"><img loading="lazy" src="Medien/bild-08.webp" width="1080" height="1080" alt="Vorher-Nachher: 10 kg abgenommen"></button>
+      <button class="shot reveal" data-full="Medien/bild-09.webp" aria-label="Ergebnis vergrößern: 15 kg abgenommen"><img loading="lazy" src="Medien/bild-09.webp" width="1080" height="1080" alt="Vorher-Nachher: 15 kg abgenommen"></button>
+      <button class="shot reveal" data-full="Medien/bild-10.webp" aria-label="Ergebnis vergrößern: 17 kg abgenommen"><img loading="lazy" src="Medien/bild-10.webp" width="1080" height="1080" alt="Vorher-Nachher: 17 kg abgenommen"></button>
+      <button class="shot reveal" data-full="Medien/bild-06.webp" aria-label="Ergebnis vergrößern: 20 kg abgenommen"><img loading="lazy" src="Medien/bild-06.webp" width="1080" height="1080" alt="Vorher-Nachher: 20 kg abgenommen"></button>
     </div>
     <p class="disclaimer">Ergebnisse sind individuell und hängen von Ausgangslage und Umsetzung ab.</p>
   </div>
@@ -584,10 +596,11 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
     </div>
     <div class="faq">
       <details class="reveal"><summary>Muss ich hungern oder auf Kohlenhydrate verzichten?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Nein. Die Ernährungspläne sind so aufgebaut, dass du nicht hungern musst und nicht komplett auf Kohlenhydrate verzichtest. Du brauchst auch keine teuren Produkte.</p></details>
+      <details class="reveal"><summary>Wie sieht mein Ernährungsplan aus?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Du bekommst einen 7-Tage-Plan als PDF mit Frühstück, Abendessen und Snack, ein Mittagessen ist nicht vorgesehen. Der Plan wiederholt sich jede Woche und ist auf 90 Tage ausgelegt. Er wird nach deinen Angaben mit Hilfe künstlicher Intelligenz (KI) erstellt.</p></details>
       <details class="reveal"><summary>Wie viel Zeit brauche ich für das Training?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Der Sportteil besteht aus 3 Einheiten pro Woche mit je 30 Minuten. In Kombination mit den 5 Tricks reicht das völlig aus.</p></details>
       <details class="reveal"><summary>Kann ich zuhause trainieren oder brauche ich ein Studio?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Beides geht. Der Kraftplan ist sowohl für Zuhause als auch für das Fitnessstudio verfügbar.</p></details>
       <details class="reveal"><summary>Passt der Ernährungsplan auch für meine Familie?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Ja. Mit 1–2 kleinen Änderungen ist der Plan familientauglich, sodass du nicht separat kochen musst.</p></details>
-      <details class="reveal"><summary>Was ist im Paket „Elite“ zusätzlich enthalten?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Alles aus Basis und Power, also alle Ernährungs- und Kraftpläne, dazu die persönliche Betreuung. Du kannst uns jederzeit auf WhatsApp schreiben und wirst kontrolliert, damit du keine Fehler machst.</p></details>
+      <details class="reveal"><summary>Was ist im Paket „Elite“ zusätzlich enthalten?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Alles aus Basis und Power, also dein Ernährungsplan, die 5 Tricks und die Kraftpläne für Zuhause und Studio, dazu ein Kennenlerngespräch und 2 Monate persönliche Betreuung. Du kannst uns jederzeit auf WhatsApp schreiben, wir antworten spätestens innerhalb von 24 Stunden und geben dir Feedback, damit du Fehler vermeidest.</p></details>
       <details class="reveal"><summary>Wie bezahle ich?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Die Zahlung läuft sicher online. Die Pakete Basis (25 €) und Power (50 €) zahlst du einmalig, Elite kostet 150 € pro Monat bei 2 Monaten Laufzeit (insgesamt 300 €) und endet danach automatisch. Das sind Einführungspreise, gültig bis 31.12.2026. Ab 01.01.2027 kostet Basis 50 €, Power 100 € und Elite 300 € pro Monat (600 € für 2 Monate).</p></details>
       <details class="reveal"><summary>Ich bin unsicher, welches Paket zu mir passt.<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Schreib uns einfach auf WhatsApp oder buche ein kostenloses Kennenlerngespräch. Wir finden gemeinsam das passende Paket.</p></details>
     </div>
@@ -618,7 +631,7 @@ footer{background:linear-gradient(180deg,var(--bg),#0d1533)}
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="foot-logo" href="#top" aria-label="24/7 Challenge – nach oben"><img src="Medien/bild-03.png" alt="" width="64" height="64"><span>24/7 Challenge</span></a>
-        <p>Ernährungspläne, Kraftpläne und persönliche Betreuung für 90 Tage. Dein Weg zum Wunschgewicht, ganz ohne Hungern.</p>
+        <p>Ernährungsplan und Kraftplan für dein 90-Tage-Programm, im Elite-Paket mit 2 Monaten persönlicher Betreuung. Dein Weg zum Wunschgewicht, ganz ohne Hungern.</p>
       </div>
       <nav aria-label="Schnellzugriff">
         <h4>Quick Links</h4>
