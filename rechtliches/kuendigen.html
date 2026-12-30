@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verträge hier kündigen | 24/7 Challenge</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<meta name="theme-color" content="#0a1128">
+<link rel="icon" href="../Medien/bild-03.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z"/></symbol>
+  <symbol id="instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html#top" aria-label="24/7 Challenge – Startseite">
+      <img src="../Medien/bild-03.png" alt="24/7 Challenge" width="52" height="52">
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="../index.html#programm">Programm</a></li>
+        <li><a href="../index.html#pakete">Pakete</a></li>
+        <li><a href="../index.html#ergebnisse">Ergebnisse</a></li>
+        <li><a href="../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="../index.html#pakete">Paket wählen</a>
+  </div>
+</header>
+<main><div class="wrap narrow">
+<h1>Vertrag <em>kündigen</em></h1>
+<p class="stand">Hier kündigst du dein Elite-Paket. Elite läuft 2 Monate und endet automatisch, du musst also nicht kündigen. Basis und Power sind Einmalkäufe ohne Laufzeit.</p>
+
+<form id="kf" class="wf box" novalidate>
+  <p><strong>Vertrag:</strong> Elite (2 Monate Betreuung)</p>
+  <label for="kf-art">Art der Kündigung *</label>
+  <select id="kf-art" name="art" required>
+    <option value="">Bitte wählen …</option>
+    <option value="ordentlich">Ordentlich, zum Ende der Laufzeit</option>
+    <option value="ausserordentlich">Außerordentlich, aus wichtigem Grund</option>
+  </select>
+  <label for="kf-grund" id="kf-grund-label" hidden>Grund *</label>
+  <textarea id="kf-grund" name="grund" maxlength="600" rows="4" hidden></textarea>
+  <label for="kf-name">Vor- und Nachname *</label>
+  <input id="kf-name" name="name" required maxlength="100" autocomplete="name">
+  <label for="kf-email">E-Mail-Adresse deiner Bestellung *</label>
+  <input id="kf-email" name="email" type="email" required maxlength="200" autocomplete="email">
+  <label for="kf-datum">Bestellt am (optional)</label>
+  <input id="kf-datum" name="bestelldatum" maxlength="40" placeholder="z. B. 03.01.2027">
+  <label for="kf-zum">Kündigen zum *</label>
+  <select id="kf-zum" name="zeitpunkt" required>
+    <option value="naechstmoeglich">zum nächstmöglichen Zeitpunkt</option>
+    <option value="datum">zu einem bestimmten Datum</option>
+  </select>
+  <label for="kf-wunsch" id="kf-wunsch-label" hidden>Datum *</label>
+  <input id="kf-wunsch" name="wunschdatum" type="date" hidden>
+  <input class="wf-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="submit" class="btn btn-primary">jetzt kündigen</button>
+  <p id="kf-msg" role="alert"></p>
+</form>
+
+<div id="kf-ok" class="box" hidden role="status">
+  <p><strong>Deine Kündigung ist bei uns eingegangen.</strong></p>
+  <p id="kf-ok-text"></p>
+  <p id="kf-ok-erklaerung" style="white-space:pre-line;overflow-wrap:anywhere"></p>
+  <button type="button" id="kf-print" class="btn btn-primary">Erklärung speichern oder drucken</button>
+</div>
+
+<p>Du kannst auch formlos per E-Mail an <a href="mailto:info@24-7challenge.de">info@24-7challenge.de</a> oder per Post kündigen. Die Angaben aus diesem Formular verwenden wir nur zur Bearbeitung deiner Kündigung, siehe <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+</div></main>
+<script>
+(function () {
+  var form = document.getElementById('kf'), msg = document.getElementById('kf-msg'), btn = form.querySelector('button');
+  // Grund und Datum nur zeigen (und verlangen), wenn die Auswahl sie braucht
+  function toggle(select, value, id) {
+    var sel = document.getElementById(select), field = document.getElementById(id), label = document.getElementById(id + '-label');
+    function apply() { var on = sel.value === value; field.hidden = label.hidden = !on; field.required = on; }
+    sel.addEventListener('change', apply); apply();
+  }
+  toggle('kf-art', 'ausserordentlich', 'kf-grund');
+  toggle('kf-zum', 'datum', 'kf-wunsch');
+  document.getElementById('kf-print').addEventListener('click', function () { window.print(); });
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    msg.textContent = '';
+    if (!form.checkValidity()) { msg.textContent = 'Bitte fülle alle Felder mit * aus.'; form.reportValidity(); return; }
+    var data = Object.fromEntries(new FormData(form));
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    // Der Server schläft im Gratis-Tarif manchmal – deshalb großzügiges Zeitlimit
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 70000);
+    var fallback = 'Das hat nicht geklappt. Bitte sende deine Kündigung per E-Mail an info@24-7challenge.de.';
+    try {
+      var res = await fetch('https://two47-backend.onrender.com/api/kuendigung', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal, body: JSON.stringify(data)
+      });
+      var out = await res.json().catch(function () { return {}; });
+      if (!res.ok || !out.ok) { msg.textContent = out.error || fallback; return; }
+      document.getElementById('kf-ok-text').textContent = 'Eingang: ' + (out.receivedAt || '') + '. ' +
+        (out.confirmationSent === false
+          ? 'Die Bestätigungs-E-Mail konnte nicht sofort versendet werden, wir senden sie dir nach.'
+          : 'Eine Eingangsbestätigung ist per E-Mail an ' + data.email + ' unterwegs.');
+      document.getElementById('kf-ok-erklaerung').textContent = out.declaration || '';
+      form.hidden = true; document.getElementById('kf-ok').hidden = false;
+    } catch (e) {
+      msg.textContent = fallback;
+    } finally {
+      clearTimeout(timer); btn.disabled = false; btn.textContent = 'jetzt kündigen';
+    }
+  });
+})();
+</script>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="foot-logo" href="../index.html#top" aria-label="24/7 Challenge – nach oben"><img src="../Medien/bild-03.png" alt="" width="64" height="64"><span>24/7 Challenge</span></a>
+        <p>Ernährungspläne, Kraftpläne und persönliche Betreuung für 90 Tage. Dein Weg zum Wunschgewicht, ganz ohne Hungern.</p>
+      </div>
+      <nav aria-label="Schnellzugriff">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html#programm">Programm</a></li>
+          <li><a href="../index.html#pakete">Pakete</a></li>
+          <li><a href="../index.html#ergebnisse">Ergebnisse</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Rechtliches">
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a class="widerruf-link" href="widerrufen.html">Vertrag widerrufen</a></li>
+          <li><a class="widerruf-link" href="kuendigen.html">Verträge hier kündigen</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="agb.html">AGB</a></li>
+          <li><a href="widerruf.html">Widerrufsbelehrung</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="rahmenbedingungen.html">Rahmenbedingungen</a></li>
+          <li><a href="bilderrechte.html">Bildrechte</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Folge uns</h4>
+        <div class="socials">
+          <a class="social" href="https://www.instagram.com/24_7challenge.official/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="#instagram"/></svg></a>
+          <a class="social" href="https://www.facebook.com/247Challenge" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#facebook"/></svg></a>
+          <a class="social" href="https://wa.me/4915208117810?text=Hallo%2C%20ich%20habe%20eine%20Frage%20zur%2024%2F7%20Challenge." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="#wa"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-bottom">©2026 24/7 Challenge. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
